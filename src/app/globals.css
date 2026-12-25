@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --paper: #fff8ef;
+  --paper-card: #ffffff;
+  --paper-recessed: #f7efe4;
+  --ink: #1f1a17;
+  --ink-muted: #6f655c;
+  --rule: #efe4d6;
+  --rule-strong: #e5d7c4;
+  --clay: #d97757;
+  --clay-deep: #b5532f;
+  --warn-ink: #be123c;
+  --warn-accent: #fb7185;
+  --warn-wash: #fff1f2;
+  --radius-sheet: 28px;
+  --radius-tag: 999px;
+  --radius-control: 14px;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-plex-sans), "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--paper);
+    background-image: radial-gradient(rgba(217, 119, 87, 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font-family: var(--font-plex-sans), "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  /* Etkileşimli kontroller için temel imleç kuralları */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="combobox"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  textarea:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* Tüm etkileşimli öğelerde yüksek kontrastlı 2px klavye odak çizgisi */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible,
+  [role="tab"]:focus-visible,
+  [role="combobox"]:focus-visible {
+    outline: 2px solid var(--clay-deep);
+    outline-offset: 2px;
+  }
+}
+
+/* Gerçek kod, kimlik, kural kodu ve slot yolu alanları için tekil mono sınıfı */
+.font-tech-mono {
+  font-family: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Köşeli teknik pafta yüzeyi */
+.drafting-sheet {
+  background-color: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sheet);
+  box-shadow: 0 1px 0 rgba(31, 26, 23, 0.04), 0 18px 40px -24px rgba(181, 83, 47, 0.35);
+}
+
+/* NO_FIT katalog boşluğu için teknik çapraz tarama (yalnızca NO_FIT paftalarında) */
+.no-fit-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 7px,
+    rgba(22, 24, 27, 0.09) 7px,
+    rgba(22, 24, 27, 0.09) 8.5px
+  );
+}
+
+/* Birbirine geçen ok (chevron) stepper geometrisi (masaüstü görünümde) */
+@media (min-width: 1024px) {
+  .chevron-first {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 18px) 0,
+      100% 50%,
+      calc(100% - 18px) 100%,
+      0 100%
+    );
+  }
+
+  .chevron-middle {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 18px) 0,
+      100% 50%,
+      calc(100% - 18px) 100%,
+      0 100%,
+      18px 50%
+    );
+  }
+
+  .chevron-last {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 18px 50%);
+  }
+}
+
+/* Kontrollü adım geçişi (MOTION 2: yalnızca yeni izleme olayı geldiğinde kısa geçiş) */
+@keyframes trace-step-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.trace-step-animate {
+  animation: trace-step-enter 180ms ease-out both;
+}
+
+/* Claude maskotu: yürüme, zıplama, göz kırpma */
+@keyframes buddy-leg-a { 0%,100% { transform: rotate(18deg); } 50% { transform: rotate(-18deg); } }
+@keyframes buddy-leg-b { 0%,100% { transform: rotate(-18deg); } 50% { transform: rotate(18deg); } }
+@keyframes buddy-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes buddy-blink { 0%,92%,100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes buddy-spin { to { transform: rotate(360deg); } }
+.buddy-walking .buddy-leg-a { animation: buddy-leg-a 0.32s ease-in-out infinite; }
+.buddy-walking .buddy-leg-b { animation: buddy-leg-b 0.32s ease-in-out infinite; }
+.buddy-walking .buddy-body { animation: buddy-bob 0.32s ease-in-out infinite; }
+.buddy-idle .buddy-body { animation: buddy-bob 2.4s ease-in-out infinite; }
+.buddy-eye { transform-box: fill-box; transform-origin: center; animation: buddy-blink 4s infinite; }
+.buddy-leg-a, .buddy-leg-b { transform-box: fill-box; transform-origin: top center; }
+.buddy-spark { transform-box: fill-box; transform-origin: center; animation: buddy-spin 6s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .trace-step-animate {
+    animation: none !important;
+  }
+}

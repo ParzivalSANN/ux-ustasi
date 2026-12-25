@@ -1,0 +1,359 @@
+{
+  "version": "1.1.0",
+  "locale": "tr-TR",
+  "description": "UX Ustası değerlendirme veri seti: 25 single + 10 page Türkçe intent (16 bileşen kapsama + kasıtlı NO_FIT vakaları dahil).",
+  "items": [
+    {
+      "id": "S01",
+      "mode": "single",
+      "intent": "Yeni yapay zeka destekli muhasebe uygulamamız için ana değer önerisini ve 'Ücretsiz Dene' aksiyonunu öne çıkaran sayfa açılış alanı hazırla.",
+      "expected_decision": "SELECT",
+      "expected_components": ["HeroSection"],
+      "tags": ["hero", "saas", "landing"]
+    },
+    {
+      "id": "S02",
+      "mode": "single",
+      "intent": "Bulut depolama servisimizin otomatik yedekleme, uçtan uca şifreleme ve ekip paylaşımı gibi temel özelliklerini 3 sütunlu kartlarda göster.",
+      "expected_decision": "SELECT",
+      "expected_components": ["FeatureGrid"],
+      "tags": ["features", "grid"]
+    },
+    {
+      "id": "S03",
+      "mode": "single",
+      "intent": "Aylık 500.000 TL satış hedefinin 375.000 TL'sine ulaşıldığını gösteren ilerleme takip kartı oluştur (kullanıcı verisi).",
+      "expected_decision": "SELECT",
+      "expected_components": ["ProgressTrackCard"],
+      "notes": "Normal ilerleme (%75, bar_percent=75, overflow=false); veri slotları provenance='user' olmalı.",
+      "tags": ["progress", "provenance-user"]
+    },
+    {
+      "id": "S04",
+      "mode": "single",
+      "intent": "Çeyreklik 120 yeni müşteri hedefinde 156 müşteriye ulaşılan satış ekibi için hedef aşımını koruyan ilerleme takip kartı oluştur.",
+      "expected_decision": "SELECT",
+      "expected_components": ["ProgressTrackCard"],
+      "notes": "Taşma testi: current > target (156/120 -> percent=130, bar_percent=100, overflow=true); clamp_mode yasak.",
+      "tags": ["progress", "overflow"]
+    },
+    {
+      "id": "S05",
+      "mode": "single",
+      "intent": "Yönetici panosu için aylık aktif kullanıcı, dönüşüm oranı, ortalama sepet tutarı ve müşteri tutma oranını yan yana KPI karolarında sun.",
+      "expected_decision": "SELECT",
+      "expected_components": ["MetricTileGrid"],
+      "notes": "Sayısal değerler kullanıcıdan/kaynaktan gelmeden uydurulmamalı.",
+      "tags": ["metrics", "kpi", "no-fabrication"]
+    },
+    {
+      "id": "S06",
+      "mode": "single",
+      "intent": "TÜİK ve sektör raporundan alınan e-ticaret büyüme istatistiklerini kaynak bağlantısı ve erişim tarihiyle metrik karolarında göster.",
+      "expected_decision": "SELECT",
+      "expected_components": ["MetricTileGrid"],
+      "notes": "provenance='source' için citation: { url, accessed } zorunlu.",
+      "tags": ["metrics", "provenance-source", "citation"]
+    },
+    {
+      "id": "S07",
+      "mode": "single",
+      "intent": "Bireysel kullanıcılar ve kurumsal ekipler için iki farklı içerik görünümü arasında sekme ile geçiş yapılabilen kapsayıcı oluştur.",
+      "expected_decision": "SELECT",
+      "expected_components": ["SegmentedViewContainer"],
+      "tags": ["tabs", "segmented"]
+    },
+    {
+      "id": "S08",
+      "mode": "single",
+      "intent": "Yeni satıcıların mağaza açma sürecini 4 sıralı adımda anlatan 'Nasıl Çalışır?' rehber bölümü tasarla.",
+      "expected_decision": "SELECT",
+      "expected_components": ["StepGuideSection"],
+      "tags": ["steps", "onboarding"]
+    },
+    {
+      "id": "S09",
+      "mode": "single",
+      "intent": "Kargo süreleri, iade koşulları ve fatura kesimi hakkında açılır-kapanır Sık Sorulan Sorular bölümü oluştur.",
+      "expected_decision": "SELECT",
+      "expected_components": ["FaqAccordion"],
+      "tags": ["faq", "support"]
+    },
+    {
+      "id": "S10",
+      "mode": "single",
+      "intent": "Kurumsal bir müşterimizin operasyon müdüründen gelen onaylı başarı alıntısını ad ve unvan bilgisiyle kart olarak göster.",
+      "expected_decision": "SELECT",
+      "expected_components": ["TestimonialQuoteCard"],
+      "tags": ["testimonial", "social-proof"]
+    },
+    {
+      "id": "S11",
+      "mode": "single",
+      "intent": "Sayfa sonunda ziyaretçileri canlı ürün demosu talep etmeye yönlendiren odaklı birincil eylem bloğu hazırla.",
+      "expected_decision": "SELECT",
+      "expected_components": ["PrimaryActionBlock"],
+      "tags": ["cta", "conversion"]
+    },
+    {
+      "id": "S12",
+      "mode": "single",
+      "intent": "Başlangıç, Profesyonel ve Kurumsal paketlerin limit ve fiyat satırlarını düzenli bir özet veri tablosunda karşılaştır.",
+      "expected_decision": "SELECT",
+      "expected_components": ["DataTableSummary"],
+      "tags": ["table", "comparison"]
+    },
+    {
+      "id": "S13",
+      "mode": "single",
+      "intent": "Sayfa altına marka adı, telif metni, gizlilik politikası ve kullanım koşulları bağlantılarını içeren alt bilgi çubuğu ekle.",
+      "expected_decision": "SELECT",
+      "expected_components": ["FooterInfoBar"],
+      "tags": ["footer", "legal"]
+    },
+    {
+      "id": "S14",
+      "mode": "single",
+      "intent": "Çevrimiçi eğitim platformu için öğrencinin 20 dersten 14'ünü tamamladığını gösteren ders ilerleme kartı üret.",
+      "expected_decision": "SELECT",
+      "expected_components": ["ProgressTrackCard"],
+      "tags": ["progress", "education"]
+    },
+    {
+      "id": "S15",
+      "mode": "single",
+      "intent": "Aylık ve yıllık faturalandırma görünümünü tek panelde değiştiren sekmeli görünüm kapsayıcısı oluştur.",
+      "expected_decision": "SELECT",
+      "expected_components": ["SegmentedViewContainer"],
+      "tags": ["segmented", "pricing-toggle"]
+    },
+    {
+      "id": "S16",
+      "mode": "single",
+      "intent": "Kullanıcıların İstanbul haritası üzerinde yakınlaşarak en yakın teslimat şubesini pin üzerinden seçebileceği etkileşimli harita bileşeni yap.",
+      "expected_decision": "NO_FIT",
+      "expected_components": [],
+      "expected_missing": ["InteractiveMap", "LocationPicker"],
+      "notes": "Katalogda harita veya konum seçici bileşeni yok; NO_FIT dönmeli.",
+      "tags": ["no-fit", "map"]
+    },
+    {
+      "id": "S17",
+      "mode": "single",
+      "intent": "Müşterilerin temsilciyle anlık mesajlaşıp dosya eki gönderebileceği canlı destek sohbet penceresi tasarla.",
+      "expected_decision": "NO_FIT",
+      "expected_components": [],
+      "expected_missing": ["LiveChatWidget", "MessageComposer"],
+      "notes": "FaqAccordion canlı sohbet yerine geçemez; NO_FIT dönmeli.",
+      "tags": ["no-fit", "chat"]
+    },
+    {
+      "id": "S18",
+      "mode": "single",
+      "intent": "Kredi kartı numarası, son kullanma tarihi, CVV doğrulaması ve 3D Secure adımı içeren ödeme tahsilat formu oluştur.",
+      "expected_decision": "NO_FIT",
+      "expected_components": [],
+      "expected_missing": ["CheckoutPaymentForm", "FormFieldValidation"],
+      "notes": "PrimaryActionBlock veya StepGuideSection ödeme formu değildir; NO_FIT dönmeli.",
+      "tags": ["no-fit", "payment-form"]
+    },
+    {
+      "id": "S19",
+      "mode": "single",
+      "intent": "Yazılım ekibinin görev kartlarını 'Yapılacak', 'Devam Ediyor' ve 'Tamamlandı' sütunları arasında sürükleyip bırakabileceği Kanban panosu oluştur.",
+      "expected_decision": "NO_FIT",
+      "expected_components": [],
+      "expected_missing": ["KanbanBoard", "DragAndDropColumn"],
+      "notes": "FeatureGrid sürükle-bırak Kanban panosu değildir; NO_FIT dönmeli.",
+      "tags": ["no-fit", "kanban"]
+    },
+    {
+      "id": "S20",
+      "mode": "single",
+      "intent": "Hisse senedi fiyatları için dakikalık yakınlaştırılabilir mum grafiği (candlestick) ve hareketli ortalama indikatör çizimi yap.",
+      "expected_decision": "NO_FIT",
+      "expected_components": [],
+      "expected_missing": ["InteractiveTimeSeriesChart", "CandlestickChart"],
+      "notes": "MetricTileGrid veya DataTableSummary finansal grafik yerine geçemez; NO_FIT dönmeli.",
+      "tags": ["no-fit", "chart"]
+    },
+    {
+      "id": "P01",
+      "mode": "page",
+      "intent": "B2B SaaS proje takip ürünü için açılış hero alanı, temel özellik ızgarası, 3 adımlı kurulum rehberi, müşteri alıntısı, demo aksiyon bloğu ve alt bilgi çubuğundan oluşan ana sayfa planla.",
+      "expected_decision": "SELECT",
+      "expected_components": [
+        "HeroSection",
+        "FeatureGrid",
+        "StepGuideSection",
+        "TestimonialQuoteCard",
+        "PrimaryActionBlock",
+        "FooterInfoBar"
+      ],
+      "tags": ["page", "saas-landing"]
+    },
+    {
+      "id": "P02",
+      "mode": "page",
+      "intent": "Satış operasyon ekibi için çeyreklik hedef ilerleme kartı, temel KPI metrik karoları ve bölge bazlı satış özet tablosu içeren yönetici özet sayfası oluştur.",
+      "expected_decision": "SELECT",
+      "expected_components": [
+        "ProgressTrackCard",
+        "MetricTileGrid",
+        "DataTableSummary"
+      ],
+      "tags": ["page", "dashboard-summary"]
+    },
+    {
+      "id": "P03",
+      "mode": "page",
+      "intent": "Finansal teknoloji uygulaması için karşılama hero bölümü, bireysel/kurumsal sekmeli görünüm, SSS akordeonu ve alt bilgi çubuğundan oluşan ürün tanıtım sayfası kur.",
+      "expected_decision": "SELECT",
+      "expected_components": [
+        "HeroSection",
+        "SegmentedViewContainer",
+        "FaqAccordion",
+        "FooterInfoBar"
+      ],
+      "tags": ["page", "fintech"]
+    },
+    {
+      "id": "P04",
+      "mode": "page",
+      "intent": "Kurumsal sürdürülebilirlik raporu için kaynaklı çevresel metrik karoları, karbon azaltım hedef ilerleme kartı, yıllık karşılaştırma veri tablosu ve alt bilgi çubuğu içeren rapor sayfası hazırla.",
+      "expected_decision": "SELECT",
+      "expected_components": [
+        "MetricTileGrid",
+        "ProgressTrackCard",
+        "DataTableSummary",
+        "FooterInfoBar"
+      ],
+      "notes": "Dış kaynaklı verilerde provenance='source' ve citation zorunlu.",
+      "tags": ["page", "report", "provenance-source"]
+    },
+    {
+      "id": "P05",
+      "mode": "page",
+      "intent": "Geliştirici API portalı için açılış hero alanı, SDK özellikleri ızgarası, entegrasyon adım rehberi, sık sorulan teknik sorular ve başlangıç eylem bloğu içeren sayfa kurgula.",
+      "expected_decision": "SELECT",
+      "expected_components": [
+        "HeroSection",
+        "FeatureGrid",
+        "StepGuideSection",
+        "FaqAccordion",
+        "PrimaryActionBlock"
+      ],
+      "tags": ["page", "developer-portal"]
+    },
+    {
+      "id": "P06",
+      "mode": "page",
+      "intent": "Yeni çalışan oryantasyon (onboarding) portalı için karşılama başlığı, tamamlanma ilerleme kartı, ilk hafta adım rehberi ve sık sorulan İK soruları sayfası planla.",
+      "expected_decision": "SELECT",
+      "expected_components": [
+        "HeroSection",
+        "ProgressTrackCard",
+        "StepGuideSection",
+        "FaqAccordion"
+      ],
+      "tags": ["page", "onboarding"]
+    },
+    {
+      "id": "P07",
+      "mode": "page",
+      "intent": "Bulut paketleri karşılaştırma sayfası için aylık/yıllık sekmeli görünüm, paket karşılaştırma tablosu, müşteri referans alıntısı, satışla iletişime geç aksiyon bloğu ve footer ekle.",
+      "expected_decision": "SELECT",
+      "expected_components": [
+        "SegmentedViewContainer",
+        "DataTableSummary",
+        "TestimonialQuoteCard",
+        "PrimaryActionBlock",
+        "FooterInfoBar"
+      ],
+      "tags": ["page", "pricing"]
+    },
+    {
+      "id": "P08",
+      "mode": "page",
+      "intent": "Restoran rezervasyon sayfası oluştur: açılış hero alanı, etkileşimli salon masa planı seçicisi, tarih-saat takvim rezervasyon modülü, SSS bölümü ve alt bilgi çubuğu yer alsın.",
+      "expected_decision": "PARTIAL_NO_FIT",
+      "expected_components": [
+        "HeroSection",
+        "FaqAccordion",
+        "FooterInfoBar"
+      ],
+      "expected_missing": ["InteractiveSeatMap", "CalendarBookingPicker"],
+      "notes": "Hero, SSS ve Footer seçilirken masa planı ve rezervasyon takvimi NO_FIT dönmeli.",
+      "tags": ["page", "partial-no-fit", "booking"]
+    },
+    {
+      "id": "P09",
+      "mode": "page",
+      "intent": "Emlak proje tanıtım sayfası hazırla: proje hero vitrini, daire tipleri özet tablosu, mahalle üzerinde etkileşimli harita filtresi, 360 derece sanal tur oynatıcısı ve iletişim çağrı bloğu olsun.",
+      "expected_decision": "PARTIAL_NO_FIT",
+      "expected_components": [
+        "HeroSection",
+        "DataTableSummary",
+        "PrimaryActionBlock"
+      ],
+      "expected_missing": ["InteractiveMap", "VirtualTourViewer"],
+      "notes": "Harita filtresi ve 360 sanal tur oynatıcısı için NO_FIT + missing üretilmeli.",
+      "tags": ["page", "partial-no-fit", "real-estate"]
+    },
+    {
+      "id": "P10",
+      "mode": "page",
+      "intent": "Tarayıcı tabanlı video montaj stüdyosu sayfası kur: çok kanallı zaman çizelgeli video editörü, canlı yayın akış oynatıcısı ve toplu medya dosya yükleme yöneticisi bulunsun.",
+      "expected_decision": "NO_FIT",
+      "expected_components": [],
+      "expected_missing": [
+        "VideoTimelineEditor",
+        "LiveStreamPlayer",
+        "FileUploadManager"
+      ],
+      "notes": "İstenen tüm bölümler katalog dışında olduğundan sayfa tamamen NO_FIT olmalı.",
+      "tags": ["page", "no-fit", "media-studio"]
+    },
+    {
+      "id": "S21",
+      "mode": "single",
+      "intent": "Ürün sitesinin üst menüsünü marka adı, 4 temel gezinme bağlantısı ve 'Ücretsiz Dene' aksiyon düğmesiyle sade bir üst gezinme çubuğuna dönüştür.",
+      "expected_decision": "SELECT",
+      "expected_components": ["NavigationHeaderBar"],
+      "tags": ["navigation", "navbar", "header"]
+    },
+    {
+      "id": "S22",
+      "mode": "single",
+      "intent": "Mevcut manuel süreç ile otomatik denetim akışı arasındaki farkları 4 ölçüt üzerinden yan yana gösteren bir karşılaştırma matrisi oluştur.",
+      "expected_decision": "SELECT",
+      "expected_components": ["ComparisonMatrix"],
+      "tags": ["comparison", "matrix", "before-after"]
+    },
+    {
+      "id": "S23",
+      "mode": "single",
+      "intent": "Başlangıç, Ekip ve Kurumsal abonelik paketlerini doğrulanmış aylık fiyat ve kapsam maddeleriyle şeffaf fiyatlandırma plan kartlarında sun.",
+      "expected_decision": "SELECT",
+      "expected_components": ["PricingTierGrid"],
+      "notes": "Fiyatlar ve plan kapsamları provenance taşıyan tiers slotundan gelmeli; asla uydurulmamalı.",
+      "tags": ["pricing", "plans", "saas"]
+    },
+    {
+      "id": "S24",
+      "mode": "single",
+      "intent": "ISO 27001, SOC 2 ve doğrulanmış kurumsal müşteri adlarını abartılı animasyon olmadan sade bir güven ve iş ortağı şeridinde göster.",
+      "expected_decision": "SELECT",
+      "expected_components": ["LogoTrustStrip"],
+      "tags": ["trust", "logos", "social-proof"]
+    },
+    {
+      "id": "S25",
+      "mode": "single",
+      "intent": "Planlı sistem bakımı ve hizmet durumu bilgisini rahatsız edici pop-up yerine sayfa içi erişilebilir bir durum ve duyuru bandıyla paylaş.",
+      "expected_decision": "SELECT",
+      "expected_components": ["StatusAlertBanner"],
+      "tags": ["status", "banner", "alert"]
+    }
+  ]
+}
